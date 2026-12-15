@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <style>
+    body { font: 14px system-ui, sans-serif; width: 300px; margin: 12px; background: #1e1f22; color: #dbdee1; }
+    p { margin: 0 0 10px; color: #b5bac1; font-size: 12px; }
+    input { box-sizing: border-box; width: 100%; padding: 8px; margin-bottom: 8px; border: 0; border-radius: 6px; background: #111214; color: #dbdee1; }
+    button { width: 100%; padding: 10px; border: 0; border-radius: 6px; background: #5865f2; color: #fff; font-weight: 600; cursor: pointer; }
+    button:hover { background: #4752c4; }
+    button:disabled { opacity: .6; cursor: default; }
+    #status { margin-top: 10px; font-size: 12px; word-break: break-word; }
+    .ok { color: #23a55a; } .err { color: #f23f43; }
+  </style>
+</head>
+<body>
+  <p>Right-click any GIF or Tenor/Giphy link and pick <b>Add to Discord favorite GIFs</b>. Or paste a link here:</p>
+  <input id="url" placeholder="https://tenor.com/view/..." autofocus>
+  <button id="add">Add to favorites</button>
+  <div id="status"></div>
+  <p id="ver" style="margin:10px 0 0;font-size:11px;color:#80848e"></p>
+  <script src="popup.js"></script>
+</body>
+</html>

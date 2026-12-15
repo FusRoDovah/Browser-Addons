@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Discord Favorite GIFs</title>
+  <link rel="icon" href="icons/icon32.png">
+  <link rel="stylesheet" href="extractor.css">
+</head>
+<body>
+  <header>
+    <h1>Discord Favorite GIFs</h1>
+    <div class="controls">
+      <button id="scan" class="primary">Load my favorites</button>
+      <button id="download" disabled>Download selected</button>
+      <button id="export" disabled>Export list (JSON)</button>
+      <button id="copy" disabled>Copy URLs</button>
+    </div>
+    <div class="options">
+      <label>Save as: <select id="mode"><option value="zip">One ZIP file</option><option value="files">Separate files</option></select></label>
+      <label>Folder / ZIP name: <input id="folder" type="text" value="Discord Favorite GIFs"></label>
+      <label><input id="tenorGif" type="checkbox" checked> Save Tenor GIFs as .gif (Discord stores them as .mp4)</label>
+      <label><input id="refresh" type="checkbox" checked> Refresh expired Discord attachment links</label>
+      <span class="sel">
+        <button id="selAll" class="small" disabled>Select all</button>
+        <button id="selNone" class="small" disabled>Select none</button>
+      </span>
+    </div>
+    <div id="status">Keep a discord.com tab open and logged in, then click "Load my favorites".</div>
+  </header>
+  <main id="grid"></main>
+  <script src="protobuf.js"></script>
+  <script src="zip.js"></script>
+  <script src="extractor.js"></script>
+</body>
+</html>

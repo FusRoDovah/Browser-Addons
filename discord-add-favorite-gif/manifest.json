@@ -1,0 +1,57 @@
+{
+  "manifest_version": 3,
+  "name": "Add to Discord Favorite GIFs",
+  "version": "1.1.1",
+  "description": "Right-click any GIF, GIF link, or Tenor/Giphy/Twitter GIF to add it to your Discord favorite GIFs without sending it.",
+  "permissions": [
+    "contextMenus",
+    "scripting",
+    "activeTab",
+    "notifications",
+    "storage"
+  ],
+  "host_permissions": [
+    "https://discord.com/*",
+    "https://ptb.discord.com/*",
+    "https://canary.discord.com/*",
+    "https://tenor.com/*",
+    "https://*.tenor.com/*",
+    "https://*.giphy.com/*",
+    "https://x.com/*",
+    "https://twitter.com/*",
+    "https://video.twimg.com/*",
+    "https://pbs.twimg.com/*",
+    "https://cdn.syndication.twimg.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "Add to Discord favorite GIFs",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://x.com/*",
+        "https://twitter.com/*",
+        "https://mobile.twitter.com/*"
+      ],
+      "js": [
+        "twitter.js"
+      ],
+      "run_at": "document_start"
+    }
+  ]
+}
